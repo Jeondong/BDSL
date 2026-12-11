@@ -672,6 +672,16 @@ h3 {
   line-height: 1.55;
 }
 
+.cv-column .cv-subheading {
+  margin-top: clamp(50px, 7vw, 80px);
+}
+
+.timeline h3 .degree-advisor {
+  color: var(--muted);
+  font-size: 0.87rem;
+  font-weight: 400;
+}
+
 .timeline .timeline-detail {
   margin-top: 12px;
   padding-top: 12px;
@@ -862,6 +872,16 @@ h3 {
   max-width: none;
   margin: 0;
   color: var(--muted);
+}
+
+.research-area-wide {
+  grid-column: 1 / -1;
+  min-height: 0;
+  padding-right: 0;
+}
+
+.research-area-wide p {
+  max-width: 64ch;
 }
 
 /* Publications */
@@ -1360,4 +1380,8 @@ h1:lang(ko), h2:lang(ko), h3:lang(ko) {
 
 @media (max-width: 720px) {
   .publication-toolbar .button { margin-top: 0; }
+}
+
+.project-actions-inline .text-link + .text-link {
+  margin-left: 18px;
 }
