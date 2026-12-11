@@ -672,10 +672,6 @@ h3 {
   line-height: 1.55;
 }
 
-.cv-column .cv-subheading {
-  margin-top: clamp(50px, 7vw, 80px);
-}
-
 .timeline h3 .degree-advisor {
   color: var(--muted);
   font-size: 0.87rem;
@@ -841,7 +837,7 @@ h3 {
 }
 
 .research-area {
-  min-height: 220px;
+  min-height: 0;
   padding: 30px clamp(28px, 5vw, 60px) 32px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -854,7 +850,7 @@ h3 {
 
 .research-area .area-number {
   display: block;
-  margin-bottom: 42px;
+  margin-bottom: 10px;
   color: var(--blue);
   font-size: 0.72rem;
   font-weight: 750;
@@ -1231,7 +1227,7 @@ h3 {
   }
 
   .research-area .area-number {
-    margin-bottom: 28px;
+    margin-bottom: 8px;
   }
 
   .project-preview,
