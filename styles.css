@@ -621,8 +621,8 @@ h3 {
 }
 
 .pi-bio {
-  max-width: none;
-  margin: 0;
+  max-width: 68ch;
+  margin: 0 0 28px;
   color: var(--muted);
   font-size: 1.06rem;
 }
