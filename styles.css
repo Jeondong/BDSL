@@ -761,7 +761,7 @@ h3 {
 /* People */
 .pi-summary {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) auto;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
   gap: clamp(28px, 5vw, 60px);
   align-items: center;
   padding-block: 28px;
@@ -770,11 +770,8 @@ h3 {
 }
 
 .pi-summary img {
-  width: 150px;
+  width: 120px;
   height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 24%;
   filter: saturate(0.88);
 }
 
