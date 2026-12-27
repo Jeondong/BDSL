@@ -50,3 +50,30 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
 }
 
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
+
+const themeToggle = document.querySelector('[data-theme-toggle]');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+const readTheme = () => { try { return localStorage.getItem('bdsl-theme'); } catch (error) { return null; } };
+
+const applyTheme = (theme) => {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#12141b' : '#ffffff';
+  if (themeToggle) themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+};
+
+const systemTheme = () => (systemDark.matches ? 'dark' : 'light');
+applyTheme(readTheme() || systemTheme());
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    // Choosing the system's own theme goes back to following the system.
+    try {
+      if (next === systemTheme()) localStorage.removeItem('bdsl-theme');
+      else localStorage.setItem('bdsl-theme', next);
+    } catch (error) { /* storage unavailable */ }
+    applyTheme(next);
+  });
+}
+
+systemDark.addEventListener('change', () => { if (!readTheme()) applyTheme(systemTheme()); });
